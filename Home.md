@@ -2,6 +2,25 @@ Welcome to the tfgDaw wiki!
 
 # Meetng — Documentación técnica
 
+---
+
+## Índice
+
+1. [Arquitectura general](#1-arquitectura-general)
+2. [Stack tecnológico](#2-stack-tecnológico)
+3. [Modelo de datos](#3-modelo-de-datos)
+4. [Endpoints de la API](#4-endpoints-de-la-api)
+5. [Flujos funcionales clave](#5-flujos-funcionales-clave)
+6. [Estructura del frontend](#6-estructura-del-frontend)
+7. [Estructura del backend](#7-estructura-del-backend)
+8. [Escalabilidad y reusabilidad](#8-escalabilidad-y-reusabilidad)
+9. [Seguridad y permisos](#9-seguridad-y-permisos)
+10. [Funcionalidades destacadas](#10-funcionalidades-destacadas)
+11. [Bitácora del proyecto](#11-bitácora-del-proyecto)
+12. [Mejoras y propuestas futuras](#12-mejoras-y-propuestas-futuras)
+
+---
+
 Plataforma web para coordinar reuniones y encuestas entre usuarios. El sistema permite proponer fechas, votar entre opciones, gestionar asistencia y mantener un historial unificado de invitaciones.
 
 ## 1. Arquitectura general
