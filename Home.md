@@ -16,8 +16,7 @@ Welcome to the tfgDaw wiki!
 8. [Escalabilidad y reusabilidad](#8-escalabilidad-y-reusabilidad)
 9. [Seguridad y permisos](#9-seguridad-y-permisos)
 10. [Funcionalidades destacadas](#10-funcionalidades-destacadas)
-11. [Bitácora del proyecto](#11-bitácora-del-proyecto)
-12. [Mejoras y propuestas futuras](#12-mejoras-y-propuestas-futuras)
+11. [Mejoras y propuestas futuras](#12-mejoras-y-propuestas-futuras)
 
 ---
 
@@ -533,89 +532,9 @@ Una sola transacción → consistencia garantizada.
 
 ---
 
-## 11. Bitácora del proyecto
+## 11. Mejoras y propuestas futuras
 
-Cada entrada resume una iteración de desarrollo significativa.
-
-### Iteración 1 — Andamio inicial
-- Setup React + Vite + react-router-dom v6.
-- Hook `useFetch` con manejo global de 401/422/500.
-- `AuthContext` con login/register/logout.
-- `ProtectedRoute` con `adminOnly`.
-- CRUD básico de reuniones y encuestas.
-- Diseño basado en tarjetas, mobile-first.
-
-### Iteración 2 — Layout y navegación
-- Split de layouts: `AuthLayout` (login/register sin chrome), `BigLayout` (navbar + footer).
-- Navbar con dropdown de perfil y menú móvil.
-- Página de inicio con CTAs a Mis Reuniones y Mis Encuestas.
-
-### Iteración 3 — Filtros y paginación
-- Componentes `FilterBar`, `StateSelect`, `DateRange` con persistencia en URL.
-- Helpers de fechas (`toMySQL`, `toMySQLDayStart`, `toMySQLDayEnd`, `toInputDateTime`).
-- Paginación servidor con `meta`/`links` de Laravel.
-
-### Iteración 4 — Destinatarios y asistentes
-- Backend: `StoreReunionRequest` y `StoreEncuestaRequest` aceptan `user_ids[]` (luego cambiado a `asistentes`/`destinatarios` por emails).
-- `AsistenteService::syncPendientes()` y `DestinatarioService::syncDestinatarios()`.
-- Componente `UserPicker` reutilizable.
-- Frontend de gestión add-only.
-
-### Iteración 5 — Carrusel y MiniCarousel
-- Componente `Carousel` base con scroll-snap y flechas auto-visibles.
-- `MiniCarousel` para listas compactas de personas (avatar + nombre + estado).
-- `CarouselContainer` para tarjetas de invitación.
-- Threshold de 3 items para conmutar entre grid y carrusel.
-
-### Iteración 6 — Mis Invitaciones unificada
-- Backend: nuevo endpoint `GET /api/invitaciones` con shape `{ tipo, id, recurso_id, asistente_id, ha_votado, estado, fecha, usuario }`.
-- Frontend: vista con dos secciones (encuestas y reuniones), filtros por `ha_votado=false` y `estado='pendiente'`.
-- Componentes `EncuestaInvCard` y `ReunionInvCard`.
-
-### Iteración 7 — Show Reunión limpieza
-- Eliminado el input manual de añadir asistente por ID.
-- Botones de confirmar/rechazar movidos a `/mis-invitaciones`.
-- Asistentes y destinatarios renderizados con `MiniCarousel`.
-
-### Iteración 8 — Modal "Crear usuario"
-- Componente `CrearUsuarioModal` con form (nombre, email, password, confirmación).
-- Visible solo para admin desde `/usuarios`.
-- Validación cliente + propagación de errores 422 del backend.
-- Cierre con ESC, click fuera, autofocus.
-
-### Iteración 9 — Edición de encuestas y reuniones
-- Páginas `Encuestas/Edit.jsx` y `Reuniones/Edit.jsx`.
-- Patrón add-only: destinatarios/asistentes existentes read-only.
-- POST individual por nuevo destinatario/asistente (no PUT con lista completa).
-
-### Iteración 10 — Estado cerrada y resultados
-- `EncuestaPolicy` bloquea editar/cerrar/asignar destinatarios cuando `estado=cerrada`.
-- `Encuestas/Show` muestra resultados con opción ganadora destacada cuando cerrada.
-- Carga lazy de `mis-votos` solo si el usuario tiene permisos (creador o destinatario).
-- Hook `useFetch` ahora propaga `silent` a `apiRequest`.
-
-### Iteración 11 — Restricciones de eliminación
-- Encuesta: creador no puede eliminar si quedan < 24 h hasta fecha_limite.
-- Reunión: creador no puede eliminar si `estado=realizada`.
-- Reunión: nadie puede editar si `estado ∈ {pendiente_encuesta, cancelada, realizada}`.
-- Asistente: no se puede eliminar si reunión `cancelada` o `realizada`.
-- Avisos visuales explicando cada bloqueo.
-
-### Iteración 12 — Migración a CSS Modules
-- Nuevos componentes en CSS Modules con CSS Nesting nativo.
-- `Show.module.css` para reuniones con `.aviso`, `.creador`, `.creadorInfo`.
-- Eliminados inline styles de las zonas modificadas.
-
-### Iteración 13 — Bug fix payload destinatarios
-- `ReunionForm.submit()` corregido para enviar `asistentes` vs `destinatarios` según `fechas.length`.
-- `Create.jsx` debug log reposicionado antes del `await` con `JSON.stringify`.
-- Filtro de errores 422 del backend ampliado a `destinatarios.*`.
-
----
-
-## 12. Mejoras y propuestas futuras
-
-### 12.1. Enlace único por reunión
+### 11.1. Enlace único por reunión
 
 **Descripción**. Cada reunión generaría un slug/token único (`reunion.slug = bin2hex(random_bytes(16))`) accesible vía `GET /r/{slug}` sin autenticación. El destinatario abriría el enlace y vería la reunión con opción de confirmar/rechazar/votar sin registrarse.
 
@@ -628,7 +547,7 @@ Cada entrada resume una iteración de desarrollo significativa.
 
 **Casos de uso**: invitar a personas externas sin obligarlas a crear cuenta. Compartir por email/WhatsApp.
 
-### 12.2. Rol de usuario anónimo y usuario premium
+### 11.2. Rol de usuario anónimo y usuario premium
 
 **Descripción**. Ampliar `roles` a 4 niveles:
 
@@ -645,7 +564,7 @@ Cada entrada resume una iteración de desarrollo significativa.
 - Modelo `User`: nullable email/password para anónimos (solo identificados por token).
 - Frontend: nuevo flag `isPremium` en `useAuth`. Componente `<PremiumBadge />`.
 
-### 12.3. Sincronización con Google Calendar
+### 11.3. Sincronización con Google Calendar
 
 **Descripción**. Al crear una reunión `programada`, ofrecer "Añadir a Google Calendar" — vía OAuth 2.0 + Google Calendar API.
 
@@ -661,7 +580,7 @@ Cada entrada resume una iteración de desarrollo significativa.
 
 **Caso límite**: si el usuario actualiza la reunión, propagar al evento de Calendar. Si cancela, eliminar el evento.
 
-### 12.4. Sincronización con Google Meet o Microsoft Teams
+### 11.4. Sincronización con Google Meet o Microsoft Teams
 
 **Descripción**. Para reuniones online, generar automáticamente una sala de videollamada y guardar la URL en la reunión.
 
@@ -675,7 +594,7 @@ Cada entrada resume una iteración de desarrollo significativa.
 - Mostrar el link en `Reuniones/Show` con botón "Unirse a la reunión".
 - Notificación a asistentes 10 min antes del inicio (job programado).
 
-### 12.5. Sistema de cuentas premium
+### 11.5. Sistema de cuentas premium
 
 **Descripción**. Pasarela de pago (Stripe) para suscripción mensual/anual. Backend con `laravel/cashier`.
 
@@ -690,7 +609,7 @@ Cada entrada resume una iteración de desarrollo significativa.
 - Frontend: página `/planes`, modal de checkout con Stripe Elements. Vista `/me/suscripcion` con estado y botón "Cancelar".
 - Email transaccional al activar / cancelar (`MAIL_*` config).
 
-### 12.6. Creación de reuniones premium
+### 11.6. Creación de reuniones premium
 
 **Descripción**. Algunas funcionalidades reservadas a usuarios premium:
 
@@ -711,7 +630,7 @@ Cada entrada resume una iteración de desarrollo significativa.
 - Tabla `plantillas_reunion` (premium only).
 - Job programado `EnviarRecordatorios` con scheduler de Laravel + Mail facade.
 
-### 12.7. Mejoras menores acumuladas (backlog)
+### 11.7. Mejoras menores acumuladas (backlog)
 
 | Tema | Descripción |
 |---|---|
